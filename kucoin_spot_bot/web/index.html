@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MatuTrade — KuCoin Spot</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">M</span>
+      <div>
+        <strong>MatuTrade</strong>
+        <small>KuCoin Spot · compra em lote</small>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="connBadge" class="badge">verificando…</span>
+      <div class="equity">
+        <small>Patrimônio</small>
+        <strong id="equityValue">—</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card assets-card">
+      <header class="card-head">
+        <div>
+          <h2>Ativos</h2>
+          <p class="muted">Top 20 por valor de mercado, sem stablecoins</p>
+        </div>
+        <div class="head-actions">
+          <button id="btnTop5" class="btn ghost sm" type="button">Top 5</button>
+          <button id="btnAll" class="btn ghost sm" type="button">Todos</button>
+          <button id="btnNone" class="btn ghost sm" type="button">Limpar</button>
+        </div>
+      </header>
+      <div id="assetList" class="asset-list">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="card buy-card">
+        <header class="card-head">
+          <h2>Compra em lote</h2>
+          <span id="selectedCount" class="pill">0 selecionados</span>
+        </header>
+        <label class="field">
+          <span>Valor por ativo (USDT)</span>
+          <input id="amount" type="text" value="10" inputmode="decimal" autocomplete="off" />
+        </label>
+        <div class="summary">
+          <div><small>Ativos</small><strong id="sumCount">0</strong></div>
+          <div><small>Total estimado</small><strong id="sumTotal">US$ 0,00</strong></div>
+        </div>
+        <button id="btnBuy" class="btn primary block" type="button" disabled>Comprar agora</button>
+        <p class="hint">Cada ativo compra o maior valor entre o informado e o mínimo aceito pela corretora. Ordens a mercado, uma por ativo, com o saldo USDT da conta spot.</p>
+      </section>
+
+      <section class="card auto-card">
+        <header class="card-head">
+          <h2>Compra automática</h2>
+          <label class="switch">
+            <input id="autoEnabled" type="checkbox" />
+            <span></span>
+          </label>
+        </header>
+        <div class="auto-grid">
+          <label class="field">
+            <span>Todo dia</span>
+            <input id="autoDay" type="number" min="1" max="28" step="1" value="1" />
+          </label>
+          <label class="field">
+            <span>Valor por ativo (USDT)</span>
+            <input id="autoAmount" type="text" value="10" inputmode="decimal" autocomplete="off" />
+          </label>
+        </div>
+        <p id="autoSummary" class="hint">Desativada.</p>
+        <button id="btnSaveAuto" class="btn block" type="button">Salvar compra mensal</button>
+        <p class="hint">Usa os ativos selecionados acima no momento em que você salvar.</p>
+      </section>
+
+      <section class="card wallet-card">
+        <header class="card-head">
+          <h2>Carteira</h2>
+          <span id="usdtValue" class="pill">USDT —</span>
+        </header>
+        <div id="positionsList" class="positions">
+          <p class="muted small">Sem posições.</p>
+        </div>
+      </section>
+    </aside>
+
+    <section class="card history-card">
+      <header class="card-head">
+        <h2>Histórico</h2>
+        <button id="btnRefreshHistory" class="btn ghost sm" type="button">Atualizar</button>
+      </header>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Quando</th><th>Origem</th><th>Ativos</th><th>Valor/ativo</th><th>Resultado</th></tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr><td colspan="5" class="muted">Nenhuma compra ainda.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

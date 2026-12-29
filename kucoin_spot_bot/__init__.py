@@ -1,0 +1,1 @@
+"""Robô na KuCoin Spot."""
